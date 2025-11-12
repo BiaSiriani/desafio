@@ -1,20 +1,18 @@
-<ion-header [translucent]="true">
+ <ion-header>
   <ion-toolbar>
-    <ion-title>
-      Blank
-    </ion-title>
+    <ion-title>Gráficos do Excel</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content [fullscreen]="true">
-  <ion-header collapse="condense">
-    <ion-toolbar>
-      <ion-title size="large">Blank</ion-title>
-    </ion-toolbar>
-  </ion-header>
+<ion-content class="ion-padding">
+  <input type="file" (change)="onFileChange($event)" accept=".xlsx,.xls,.csv" />
 
-  <div id="container">
-    <strong>Ready to create an app?</strong>
-    <p>Start with Ionic <a target="_blank" rel="noopener noreferrer" href="https://ionicframework.com/docs/components">UI Components</a></p>
+  <div *ngFor="let g of graficos" class="grafico-container">
+    <h2>{{ g.nome }}</h2>
+    <canvas baseChart
+            [data]="g.dados"
+            chartType="bar"
+            [options]="{ responsive: true }">
+    </canvas>
   </div>
 </ion-content>
